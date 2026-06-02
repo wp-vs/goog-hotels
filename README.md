@@ -33,6 +33,10 @@ Queries tab  ──▶  hotel_prices (Python)  ──▶  Prices tab
 
 ## Setup
 
+> **New here?** Follow the step-by-step [**SETUP.md**](SETUP.md) walkthrough — it
+> covers the Google Cloud + sharing steps and uses the `doctor`/`bootstrap`
+> helper commands to verify everything. The condensed version is below.
+
 ### 1. Install
 
 ```bash
@@ -82,6 +86,12 @@ Row 1 is the header. Recognized columns (case-insensitive):
 ## Usage
 
 ```bash
+# Verify config + Google Sheets connection (prints the email to share with)
+python -m hotel_prices.cli doctor
+
+# Create the Queries tab with headers + sample rows
+python -m hotel_prices.cli bootstrap
+
 # Show which providers are configured
 python -m hotel_prices.cli providers
 

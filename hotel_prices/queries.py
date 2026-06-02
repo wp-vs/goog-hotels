@@ -28,6 +28,36 @@ class QueryParseError(ValueError):
     """A single ``Queries`` row could not be parsed."""
 
 
+# Canonical column order written by ``bootstrap``. Each header normalizes onto
+# an entry in ``_COLUMN_ALIASES`` below, so a bootstrapped sheet parses cleanly.
+QUERY_HEADERS: list[str] = [
+    "Label",
+    "Query",
+    "City code",
+    "Check-in",
+    "Check-out",
+    "Adults",
+    "Children",
+    "Currency",
+    "Provider",
+]
+
+
+def sample_query_rows() -> list[list[str]]:
+    """Illustrative rows for a freshly bootstrapped ``Queries`` tab.
+
+    Rows align to :data:`QUERY_HEADERS`. One shows an ``all``-provider search
+    with both a free-text query (SerpApi) and a city code (Amadeus); the other
+    a SerpApi-only search. Users edit these in the sheet.
+    """
+    return [
+        ["Paris July", "hotels in Paris", "PAR", "2026-07-01", "2026-07-04",
+         "2", "0", "EUR", "all"],
+        ["NYC trip", "Times Square hotels", "NYC", "2026-08-10", "2026-08-12",
+         "2", "1", "USD", "serpapi"],
+    ]
+
+
 def _norm(key: str) -> str:
     return key.strip().lower().replace(" ", "").replace("_", "").replace("-", "")
 

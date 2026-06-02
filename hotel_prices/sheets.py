@@ -16,6 +16,7 @@ import gspread
 from google.oauth2.service_account import Credentials
 
 from .models import SHEET_HEADERS, HotelOffer
+from .queries import QUERY_HEADERS, sample_query_rows
 
 if TYPE_CHECKING:
     from .config import Config
@@ -34,8 +35,35 @@ class SheetsClient:
         creds = Credentials.from_service_account_file(
             config.service_account_file, scopes=SCOPES
         )
+        # The address users must share their sheet with (surfaced by `doctor`).
+        self.service_account_email = creds.service_account_email
         self._gc = gspread.authorize(creds)
         self._spreadsheet = self._gc.open_by_key(config.spreadsheet_id)
+
+    def spreadsheet_title(self) -> str:
+        return self._spreadsheet.title
+
+    def worksheet_titles(self) -> list[str]:
+        return [ws.title for ws in self._spreadsheet.worksheets()]
+
+    def ensure_queries_tab(self) -> bool:
+        """Create the ``Queries`` tab with headers + sample rows if missing.
+
+        Returns ``True`` if it was created, ``False`` if it already existed
+        (in which case existing data is left untouched).
+        """
+        title = self._config.queries_tab
+        if title in self.worksheet_titles():
+            return False
+        worksheet = self._spreadsheet.add_worksheet(
+            title=title, rows=50, cols=len(QUERY_HEADERS)
+        )
+        worksheet.update(
+            [QUERY_HEADERS] + sample_query_rows(),
+            range_name="A1",
+            value_input_option="USER_ENTERED",
+        )
+        return True
 
     def read_query_rows(self) -> list[dict[str, str]]:
         """Return the ``Queries`` tab as a list of header->value dicts."""
