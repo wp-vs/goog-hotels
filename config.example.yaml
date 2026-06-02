@@ -1,0 +1,12 @@
+# Optional, non-secret configuration. Copy to config.yaml to use.
+# Secrets (API keys, service-account path) belong in .env or the environment,
+# not here. Environment variables override anything set in this file.
+
+queries_tab: Queries
+prices_tab: Prices
+
+serpapi_gl: us
+serpapi_hl: en
+
+amadeus_base_url: https://test.api.amadeus.com
+amadeus_max_hotels: 20
